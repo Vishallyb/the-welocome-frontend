@@ -1,0 +1,61 @@
+import { useState } from 'react';
+import { tokenStore } from '../api.js';
+
+const MAX_FILE_SIZE = 5 * 1024 * 1024;
+
+export default function ImageUpload({ value, fallback = '', label, onChange }) {
+  const [uploading, setUploading] = useState(false);
+  const [error, setError] = useState('');
+
+  const upload = async (event) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+
+    setError('');
+    if (file.size > MAX_FILE_SIZE) {
+      setError('Image must be 5 MB or smaller');
+      return;
+    }
+
+    const body = new FormData();
+    body.append('image', file);
+    setUploading(true);
+    try {
+      const response = await fetch('/api/admin/media', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${tokenStore.get() || ''}` },
+        body,
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        if (response.status === 401) {
+          tokenStore.clear();
+          window.location.href = '/admin/login';
+        }
+        throw new Error(data.message || `Upload failed (${response.status})`);
+      }
+      onChange(data.url);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  return (
+    <div className="image-upload">
+      {label && <span className="image-upload-label">{label}</span>}
+      {(value || fallback) && (
+        <img className="image-upload-preview" src={value || fallback} alt="" />
+      )}
+      {!value && fallback && <span className="note">Using the included image until a replacement is uploaded.</span>}
+      <label className="image-upload-control">
+        <span className="btn-small">{uploading ? 'Uploading…' : 'Choose image'}</span>
+        <input type="file" accept="image/jpeg,image/png,image/webp" onChange={upload} disabled={uploading} />
+      </label>
+      <span className="note">JPG, PNG, or WebP; up to 5 MB.</span>
+      {error && <span className="form-status error image-upload-error">{error}</span>}
+    </div>
+  );
+}
