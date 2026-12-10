@@ -40,16 +40,6 @@ export const SITE_CONTENT_SECTIONS = [
       text('eyebrow', 'Eyebrow', 'OUR PRODUCTS'),
       text('title', 'Section heading', 'A Complete Range of Guest Amenities'),
       area('subtitle', 'Section description', 'Thoughtfully curated toiletries and hospitality essentials for modern properties.'),
-      text('coreTitle', 'Core liquid amenities title', 'Core Liquid\nAmenities'),
-      area('coreDescription', 'Core liquid amenities description', 'Shampoo, Conditioner, Body Wash & Body Lotion'),
-      text('bathTitle', 'Bath soap title', 'Bath Soap'),
-      area('bathDescription', 'Bath soap description', 'Gentle and refreshing bath soaps.'),
-      text('dryTitle', 'Dry guest amenities title', 'Dry Guest\nAmenities'),
-      area('dryDescription', 'Dry guest amenities description', 'Essential guest conveniences for a comfortable stay.'),
-      text('bulkTitle', 'Bulk and refill title', 'Bulk & Refill\nSolutions'),
-      area('bulkDescription', 'Bulk and refill description', 'High-volume amenities for seamless operations.'),
-      text('kitsTitle', 'Amenity kits title', 'Amenity Kits'),
-      area('kitsDescription', 'Amenity kits description', 'Curated, branded kits for a complete guest experience.'),
     ],
   },
   {
@@ -81,12 +71,8 @@ export const SITE_CONTENT_SECTIONS = [
       area('feature3', 'Third benefit', 'Premium\nPackaging'),
       text('button', 'Button label', 'Explore Amenity Pouch'),
       image('bannerImage', 'Pouch banner image'),
-      text('classicTitle', 'Classic pouch title', 'Classic Pouch'),
-      area('classicDescription', 'Classic pouch description', 'A premium, durable pouch with a timeless look.'),
-      image('classicImage', 'Classic pouch image'),
-      text('transparentTitle', 'Transparent pouch title', 'Transparent Pouch'),
-      area('transparentDescription', 'Transparent pouch description', 'A sleek, modern pouch with clear visibility.'),
-      image('transparentImage', 'Transparent pouch image'),
+      image('classicImage', 'First pouch card image (used if the product has no photo)'),
+      image('transparentImage', 'Second pouch card image (used if the product has no photo)'),
     ],
   },
   {
@@ -160,7 +146,7 @@ export const SITE_CONTENT_SECTIONS = [
       text('messagePlaceholder', 'Message field placeholder', 'Your Message / Requirement *'),
       text('submitButton', 'Submit button label', 'Send Enquiry'),
       text('whatsappButton', 'WhatsApp button label', 'Chat on WhatsApp'),
-      link('whatsappUrl', 'WhatsApp link', 'https://wa.me/919876543210?text=Hello%20The%20Welcome%20Co.%2C%20I%20would%20like%20to%20know%20more.'),
+      link('whatsappUrl', 'WhatsApp link', 'https://wa.me/919643300034?text=Hello%20The%20Welcome%20Co.%2C%20I%20would%20like%20to%20know%20more.'),
     ],
   },
   {
@@ -179,7 +165,7 @@ export const SITE_CONTENT_SECTIONS = [
       text('linkServe', 'Who we serve link label', 'Who We Serve'),
       text('linkClients', 'Clients link label', 'Our Clients'),
       text('linkContact', 'Contact link label', 'Contact Us'),
-      text('phone', 'Phone number', '+91 98765 43210'),
+      text('phone', 'Phone number', '+91 96433 00034'),
       text('email', 'Email address', 'info@thewelcomeco.com'),
       text('address', 'Address', 'Noida, Uttar Pradesh, India'),
       link('linkedinUrl', 'LinkedIn profile'),
@@ -199,7 +185,23 @@ export const SITE_CONTENT_DEFAULTS = Object.fromEntries(
 );
 
 // Removed fields that may still exist in saved content; they are dropped instead of rejected.
-const RETIRED_FIELDS = new Set(['footer.privacyLabel', 'footer.termsLabel', 'footer.sitemapLabel']);
+const RETIRED_FIELDS = new Set(['footer.privacyLabel', 'footer.termsLabel', 'footer.sitemapLabel',
+  // Product card text now comes from the Products page.
+  'products.coreTitle',
+  'products.coreDescription',
+  'products.bathTitle',
+  'products.bathDescription',
+  'products.dryTitle',
+  'products.dryDescription',
+  'products.bulkTitle',
+  'products.bulkDescription',
+  'products.kitsTitle',
+  'products.kitsDescription',
+  'pouch.classicTitle',
+  'pouch.classicDescription',
+  'pouch.transparentTitle',
+  'pouch.transparentDescription',
+]);
 
 function isAllowedUrl(value, type) {
   if (!value) return true;

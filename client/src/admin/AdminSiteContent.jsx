@@ -63,7 +63,8 @@ const IMAGE_SIZES = {
 
 // Content that lives on other admin pages.
 const SECTION_NOTES = {
-  products: { text: 'Product photos are changed on the', to: '/admin/products', label: 'Products page' },
+  products: { text: 'Product cards (name, description, photo and order) are changed on the', to: '/admin/products', label: 'Products page' },
+  pouch: { text: 'Pouch card names and descriptions are changed on the', to: '/admin/products', label: 'Products page' },
   clients: { text: 'Client logos are changed on the', to: '/admin/clients', label: 'Clients page' },
   serve: { text: 'Icons are optional. Leave them empty to keep the built-in line icons.' },
 };

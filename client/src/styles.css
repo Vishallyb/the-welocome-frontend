@@ -100,13 +100,16 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 /* ===== Hero ===== */
 .hero {
-  position: relative; min-height: 404px; padding: 28px 0; overflow: hidden;
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden;
   background: #fff;
 }
+/* The banner and the text share one grid cell, so the section grows to the banner's own height and nothing is cropped. */
+.hero > .hero-artwork, .hero > .hero-inner { grid-area: 1 / 1; }
 .hero-artwork {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center;
+  display: block; width: 100%; height: auto; align-self: end;
+  object-fit: contain;
 }
-.hero-inner { position: relative; display: flex; align-items: center; min-height: 348px; }
+.hero-inner { position: relative; display: flex; align-items: center; align-self: center; min-height: 348px; padding-top: 28px; padding-bottom: 28px; }
 .hero-copy { max-width: 430px; }
 .hero h1 {
   font-family: var(--serif); font-size: clamp(40px, 3.75vw, 50px); font-weight: 700;
@@ -241,7 +244,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 .pouch-card .visual-image { object-fit: contain; padding: 4px; background: #f7f3ed; }
 .pouch-card > div:last-child { position: relative; padding: 16px 8px 16px 20px; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
 .pouch-card > div:last-child::before { content: ''; position: absolute; left: 0; top: 50%; width: 2px; height: 52px; transform: translateY(-50%); background: var(--gold); }
-.pouch-card h3 { font-size: 19px; white-space: nowrap; }
+.pouch-card h3 { font-size: 19px; }
 .pouch-card p { color: #222; font-size: 14px; line-height: 1.35; }
 
 /* ===== Who we serve ===== */
@@ -459,13 +462,13 @@ ul { list-style: none; margin: 0; padding: 0; }
   .about-copy .big { font-size: 38px; }
 }
 @media (max-width: 700px) {
-  .hero { min-height: 520px; padding: 24px 0; }
+  .hero { display: block; min-height: 520px; padding: 24px 0; }
   .hero::after {
     content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
     background: linear-gradient(90deg, rgba(255,255,255,.98) 0%, rgba(255,255,255,.9) 48%, rgba(255,255,255,.3) 100%);
   }
-  .hero-inner { z-index: 2; min-height: 472px; padding-bottom: 0; align-items: flex-start; }
-  .hero-artwork { inset: 0; z-index: 0; height: 100%; object-fit: cover; object-position: 70% center; }
+  .hero-inner { z-index: 2; min-height: 472px; padding-top: 0; padding-bottom: 0; align-items: flex-start; }
+  .hero-artwork { position: absolute; inset: 0; z-index: 0; height: 100%; object-fit: cover; object-position: 70% center; }
   .hero h1 { font-size: clamp(36px, 10.25vw, 42px); }
   .pouch-hero { height: auto; }
   .pouch-hero-art { top: 0; right: 0; bottom: auto; left: 0; height: 220px; object-position: 70% center; }

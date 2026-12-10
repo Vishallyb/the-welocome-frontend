@@ -53,7 +53,7 @@ export default function Footer({ products = [], content = {} }) {
         <div>
           <h4>{footer.contactTitle ?? 'Get in Touch'}</h4>
           <ul className="contact-list">
-            <li>&#9742; {footer.phone ?? '+91 98765 43210'}</li>
+            <li>&#9742; {footer.phone ?? '+91 96433 00034'}</li>
             <li>&#9993; {footer.email ?? 'info@thewelcomeco.com'}</li>
             <li>&#9906; {footer.address ?? 'Noida, Uttar Pradesh, India'}</li>
           </ul>

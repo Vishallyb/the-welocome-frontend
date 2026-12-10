@@ -21,14 +21,7 @@ import aboutAmenitiesImage from '../assets/p10.png';
 import aboutTowelImage from '../assets/p9.png';
 import aboutPouchImage from '../assets/p11.png';
 
-const CATEGORY_ORDER = ['Core Liquid Amenities', 'Bath Soap', 'Dry Guest Amenities', 'Bulk & Refill Solutions', 'Amenity Kits'];
-const PRODUCT_CATEGORY_FIELDS = [
-  { category: CATEGORY_ORDER[0], title: 'coreTitle', description: 'coreDescription' },
-  { category: CATEGORY_ORDER[1], title: 'bathTitle', description: 'bathDescription' },
-  { category: CATEGORY_ORDER[2], title: 'dryTitle', description: 'dryDescription' },
-  { category: CATEGORY_ORDER[3], title: 'bulkTitle', description: 'bulkDescription' },
-  { category: CATEGORY_ORDER[4], title: 'kitsTitle', description: 'kitsDescription' },
-];
+const POUCH_CATEGORY = 'Amenity Pouch';
 
 const SERVE = [
   {
@@ -235,14 +228,15 @@ export default function HomePage() {
   }, []);
 
   const whatsapp = whatsappProps(siteContent);
-  const productsByCategory = (cat) => products.filter((p) => p.category === cat);
-  const productCards = PRODUCT_CATEGORY_FIELDS.map((field) => ({
-    ...field,
-    title: siteContent.products[field.title],
-    description: siteContent.products[field.description],
-  }));
+  // Every card comes from a product in Admin > Products, in its sort order.
+  const productCards = products.filter((p) => p.category !== POUCH_CATEGORY);
   const mainCards = productCards.slice(0, 2);
   const smallCards = productCards.slice(2);
+  const pouchProducts = products.filter((p) => p.category === POUCH_CATEGORY);
+  const pouchFallbacks = [
+    siteContent.pouch.classicImage || classicPouchImage,
+    siteContent.pouch.transparentImage || transparentPouchImage,
+  ];
   const serveItems = SERVE.map((item, index) => ({
     ...item,
     label: siteContent.serve[`venue${index + 1}`],
@@ -285,35 +279,27 @@ export default function HomePage() {
           {loadError && <p className="form-status error">Could not load website content: {loadError}</p>}
 
           <div className="product-grid large">
-            {mainCards.map(({ category, title, description }) => {
-              const items = productsByCategory(category);
-              const first = items[0];
-              return (
-                <article key={category} className="product-card large">
-                  <div className="product-text">
-                    <h3 style={{ whiteSpace: 'pre-line' }}>{title}</h3>
-                    <p>{description || first?.description}</p>
-                    <a {...whatsapp} className="arrow-btn" aria-label={`Enquire about ${category}`}>&rarr;</a>
-                  </div>
-                  <Visual src={first?.imageUrl} alt={category} label={category} tone={category === 'Bath Soap' ? 'cream' : 'gold'} />
-                </article>
-              );
-            })}
+            {mainCards.map((p) => (
+              <article key={p._id} className="product-card large">
+                <div className="product-text">
+                  <h3>{p.name}</h3>
+                  <p>{p.description}</p>
+                  <a {...whatsapp} className="arrow-btn" aria-label={`Enquire about ${p.name}`}>&rarr;</a>
+                </div>
+                <Visual src={p.imageUrl} alt={p.name} label={p.category} tone={p.category === 'Bath Soap' ? 'cream' : 'gold'} />
+              </article>
+            ))}
           </div>
 
           <div className="product-grid three">
-            {smallCards.map(({ category, title, description }) => {
-              const items = productsByCategory(category);
-              const first = items[0];
-              return (
-                <article key={category} className="product-card">
-                  <h3 style={{ whiteSpace: 'pre-line' }}>{title}</h3>
-                  <p>{description || first?.description || 'Curated essentials for your guests.'}</p>
-                  <Visual src={first?.imageUrl} alt={category} label={category} tone="cream" />
-                  <a {...whatsapp} className="arrow-btn" aria-label={`Enquire about ${category}`}>&rarr;</a>
-                </article>
-              );
-            })}
+            {smallCards.map((p) => (
+              <article key={p._id} className="product-card">
+                <h3>{p.name}</h3>
+                <p>{p.description}</p>
+                <Visual src={p.imageUrl} alt={p.name} label={p.category} tone="cream" />
+                <a {...whatsapp} className="arrow-btn" aria-label={`Enquire about ${p.name}`}>&rarr;</a>
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -375,20 +361,15 @@ export default function HomePage() {
           </div>
         </div>
         <div className="container pouch-cards">
-          <article className="pouch-card">
-            <Visual src={siteContent.pouch.classicImage || classicPouchImage} alt="Classic branded amenity pouch" label="Classic Pouch" tone="cream" />
-            <div>
-              <h3>{siteContent.pouch.classicTitle}</h3>
-              <p>{siteContent.pouch.classicDescription}</p>
-            </div>
-          </article>
-          <article className="pouch-card">
-            <Visual src={siteContent.pouch.transparentImage || transparentPouchImage} alt="Transparent branded amenity pouch" label="Transparent Pouch" tone="cream" />
-            <div>
-              <h3>{siteContent.pouch.transparentTitle}</h3>
-              <p>{siteContent.pouch.transparentDescription}</p>
-            </div>
-          </article>
+          {pouchProducts.map((p, index) => (
+            <article key={p._id} className="pouch-card">
+              <Visual src={p.imageUrl || pouchFallbacks[index % pouchFallbacks.length]} alt={p.name} label={p.name} tone="cream" />
+              <div>
+                <h3>{p.name}</h3>
+                <p>{p.description}</p>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
