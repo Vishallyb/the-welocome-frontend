@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
 import { api } from '../api.js';
+import { whatsappProps } from '../whatsapp.js';
 import { SITE_CONTENT_DEFAULTS } from '../../../shared/siteContent.js';
 import heroImage from '../assets/hero.png';
 import contactBannerImage from '../assets/contact-bnr.png';
@@ -188,12 +189,7 @@ function ContactForm({ content }) {
         <button type="submit" className="btn btn-dark" disabled={sending}>
           {sending ? 'Sending…' : content.submitButton} <span aria-hidden="true">&rarr;</span>
         </button>
-        <a
-          className="btn btn-whatsapp"
-          href={content.whatsappUrl || '#top'}
-          target="_blank"
-          rel="noreferrer"
-        >
+        <a className="btn btn-whatsapp" {...whatsappProps({ contact: content })}>
           {content.whatsappButton}
         </a>
       </div>
@@ -238,6 +234,7 @@ export default function HomePage() {
     return () => observer.disconnect();
   }, []);
 
+  const whatsapp = whatsappProps(siteContent);
   const productsByCategory = (cat) => products.filter((p) => p.category === cat);
   const productCards = PRODUCT_CATEGORY_FIELDS.map((field) => ({
     ...field,
@@ -269,8 +266,8 @@ export default function HomePage() {
             <h3 className="hero-sub">{siteContent.hero.subtitle}</h3>
             <p className="hero-text">{siteContent.hero.description}</p>
             <div className="btn-row">
-              <a href="#contact" className="btn btn-dark">{siteContent.hero.primaryButton} <span aria-hidden="true">&rarr;</span></a>
-              <a href="#products" className="btn btn-outline">{siteContent.hero.secondaryButton}</a>
+              <a {...whatsapp} className="btn btn-dark">{siteContent.hero.primaryButton} <span aria-hidden="true">&rarr;</span></a>
+              <a {...whatsapp} className="btn btn-outline">{siteContent.hero.secondaryButton}</a>
             </div>
           </div>
         </div>
@@ -295,7 +292,7 @@ export default function HomePage() {
                   <div className="product-text">
                     <h3 style={{ whiteSpace: 'pre-line' }}>{title}</h3>
                     <p>{description || first?.description}</p>
-                    <a href="#contact" className="arrow-btn" aria-label={`Enquire about ${category}`}>&rarr;</a>
+                    <a {...whatsapp} className="arrow-btn" aria-label={`Enquire about ${category}`}>&rarr;</a>
                   </div>
                   <Visual src={first?.imageUrl} alt={category} label={category} tone={category === 'Bath Soap' ? 'cream' : 'gold'} />
                 </article>
@@ -312,7 +309,7 @@ export default function HomePage() {
                   <h3 style={{ whiteSpace: 'pre-line' }}>{title}</h3>
                   <p>{description || first?.description || 'Curated essentials for your guests.'}</p>
                   <Visual src={first?.imageUrl} alt={category} label={category} tone="cream" />
-                  <a href="#contact" className="arrow-btn" aria-label={`Enquire about ${category}`}>&rarr;</a>
+                  <a {...whatsapp} className="arrow-btn" aria-label={`Enquire about ${category}`}>&rarr;</a>
                 </article>
               );
             })}
@@ -332,7 +329,7 @@ export default function HomePage() {
               <li>{siteContent.branding.point2}</li>
               <li>{siteContent.branding.point3}</li>
             </ul>
-            <a href="#contact" className="btn btn-dark">{siteContent.branding.button} <span aria-hidden="true">&rarr;</span></a>
+            <a {...whatsapp} className="btn btn-dark">{siteContent.branding.button} <span aria-hidden="true">&rarr;</span></a>
           </div>
           <div className="brand-grid">
             <Visual src={siteContent.branding.bottlesImage || brandedBottlesImage} alt="Custom bottles with property branding" label="Rivera Resorts · Bottles" tone="gold" />
@@ -372,7 +369,7 @@ export default function HomePage() {
                 <span style={{ whiteSpace: 'pre-line' }}>{siteContent.pouch.feature3}</span>
               </div>
             </div>
-            <a href="#contact" className="btn btn-dark">{siteContent.pouch.button} <span aria-hidden="true">&rarr;</span></a>
+            <a {...whatsapp} className="btn btn-dark">{siteContent.pouch.button} <span aria-hidden="true">&rarr;</span></a>
             </div>
           </div>
         </div>
@@ -411,7 +408,7 @@ export default function HomePage() {
             ))}
           </div>
           <div className="center mt">
-            <a href="#contact" className="btn btn-outline">{siteContent.serve.button} <span aria-hidden="true">&rarr;</span></a>
+            <a {...whatsapp} className="btn btn-outline">{siteContent.serve.button} <span aria-hidden="true">&rarr;</span></a>
           </div>
         </div>
       </section>
@@ -434,7 +431,7 @@ export default function HomePage() {
                 <div key={f.label}><span className="ficon round">{f.icon}</span>{f.label}</div>
               ))}
             </div>
-            <a href="#contact" className="btn btn-dark">{siteContent.about.button} <span aria-hidden="true">&rarr;</span></a>
+            <a {...whatsapp} className="btn btn-dark">{siteContent.about.button} <span aria-hidden="true">&rarr;</span></a>
           </div>
         </div>
       </section>
@@ -455,7 +452,7 @@ export default function HomePage() {
             ))}
           </div>
           <div className="center mt">
-            <a href="#clients" className="btn btn-outline">{siteContent.clients.button} <span aria-hidden="true">&rarr;</span></a>
+            <a {...whatsapp} className="btn btn-outline">{siteContent.clients.button} <span aria-hidden="true">&rarr;</span></a>
           </div>
         </div>
       </section>

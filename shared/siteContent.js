@@ -174,15 +174,12 @@ export const SITE_CONTENT_SECTIONS = [
       text('linkClients', 'Clients link label', 'Our Clients'),
       text('linkContact', 'Contact link label', 'Contact Us'),
       text('phone', 'Phone number', '+91 98765 43210'),
-      text('email', 'Email address', 'info@thewelcomeco.in'),
+      text('email', 'Email address', 'info@thewelcomeco.com'),
       text('address', 'Address', 'Noida, Uttar Pradesh, India'),
       link('linkedinUrl', 'LinkedIn profile'),
       link('instagramUrl', 'Instagram profile'),
       link('facebookUrl', 'Facebook profile'),
       link('youtubeUrl', 'YouTube channel'),
-      text('privacyLabel', 'Privacy link label', 'Privacy Policy'),
-      text('termsLabel', 'Terms link label', 'Terms & Conditions'),
-      text('sitemapLabel', 'Sitemap link label', 'Sitemap'),
       text('copyright', 'Copyright text', 'The Welcome Co. All Rights Reserved.'),
     ],
   },
@@ -194,6 +191,9 @@ export const SITE_CONTENT_DEFAULTS = Object.fromEntries(
     Object.fromEntries(fields.map(({ name, value }) => [name, value])),
   ])
 );
+
+// Removed fields that may still exist in saved content; they are dropped instead of rejected.
+const RETIRED_FIELDS = new Set(['footer.privacyLabel', 'footer.termsLabel', 'footer.sitemapLabel']);
 
 function isAllowedUrl(value, type) {
   if (!value) return true;
@@ -221,7 +221,7 @@ export function sanitizeSiteContent(input) {
 
     const allowedFields = new Set(fields.map(({ name }) => name));
     for (const key of Object.keys(section)) {
-      if (!allowedFields.has(key)) throw new Error(`Unknown ${id} field: ${key}`);
+      if (!allowedFields.has(key) && !RETIRED_FIELDS.has(`${id}.${key}`)) throw new Error(`Unknown ${id} field: ${key}`);
     }
 
     result[id] = {};

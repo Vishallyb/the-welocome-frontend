@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import logoImage from '../assets/logo-hd.png';
+import { whatsappProps } from '../whatsapp.js';
 
 const NAV = [
   { href: '#top', key: 'navHome', label: 'Home' },
@@ -60,7 +61,7 @@ export default function Header({ content = {} }) {
             </a>
           ))}
         </nav>
-        <a href="#contact" className="btn btn-dark btn-sm header-cta">
+        <a {...whatsappProps(content)} className="btn btn-dark btn-sm header-cta">
           {header.cta ?? 'Business Enquiry'} <span aria-hidden="true">&rarr;</span>
         </a>
       </div>

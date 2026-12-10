@@ -54,17 +54,17 @@ export default function Footer({ products = [], content = {} }) {
           <h4>{footer.contactTitle ?? 'Get in Touch'}</h4>
           <ul className="contact-list">
             <li>&#9742; {footer.phone ?? '+91 98765 43210'}</li>
-            <li>&#9993; {footer.email ?? 'info@thewelcomeco.in'}</li>
+            <li>&#9993; {footer.email ?? 'info@thewelcomeco.com'}</li>
             <li>&#9906; {footer.address ?? 'Noida, Uttar Pradesh, India'}</li>
           </ul>
         </div>
       </div>
       <div className="footer-bottom">
         <div className="container footer-bottom-inner">
-          <span>&copy; {year} {footer.copyright ?? 'The Welcome Co. All Rights Reserved.'}</span>
-          <span className="footer-legal">
-            <a href="#top">{footer.privacyLabel ?? 'Privacy Policy'}</a> | <a href="#top">{footer.termsLabel ?? 'Terms &amp; Conditions'}</a> | <a href="#top">{footer.sitemapLabel ?? 'Sitemap'}</a>
+          <span className="footer-credit">
+            Developed by <a href="https://lybtechnology.com" target="_blank" rel="noreferrer">LYB Technology</a>
           </span>
+          <span>&copy; {year} {footer.copyright ?? 'The Welcome Co. All Rights Reserved.'}</span>
         </div>
       </div>
     </footer>

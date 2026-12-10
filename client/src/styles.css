@@ -401,6 +401,8 @@ ul { list-style: none; margin: 0; padding: 0; }
 .social-facebook { font-family: Arial, sans-serif; font-size: 18px; font-weight: 700; line-height: 1; }
 .footer-bottom { border-top: 2px solid var(--gold); background: #fff; position: relative; }
 .footer-bottom-inner { display: flex; justify-content: space-between; padding: 18px 0; font-size: 14px; color: #222; flex-wrap: wrap; gap: 10px; }
+.footer-credit a { color: var(--gold); font-weight: 600; }
+.footer-credit a:hover { text-decoration: underline; }
 
 /* ===== Responsive ===== */
 @media (max-width: 1180px) {
