@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { tokenStore } from '../api.js';
+import compressImage from './compressImage.js';
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 
@@ -18,10 +19,11 @@ export default function ImageUpload({ value, fallback = '', label, size, onChang
       return;
     }
 
-    const body = new FormData();
-    body.append('image', file);
     setUploading(true);
     try {
+      const body = new FormData();
+      // If the browser cannot compress it, send the original.
+      body.append('image', await compressImage(file).catch(() => file));
       const response = await fetch('/api/admin/media', {
         method: 'POST',
         headers: { Authorization: `Bearer ${tokenStore.get() || ''}` },
@@ -33,6 +35,7 @@ export default function ImageUpload({ value, fallback = '', label, size, onChang
           tokenStore.clear();
           window.location.href = '/admin/login';
         }
+        if (response.status === 413) throw new Error('The server rejected this image as too large. Try a smaller file.');
         throw new Error(data.message || `Upload failed (${response.status})`);
       }
       onChange(data.url);
