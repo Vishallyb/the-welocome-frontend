@@ -1,6 +1,7 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { tokenStore } from '../api.js';
-import { LeafMark } from '../components/Logo.jsx';
+import useSiteContent from './useSiteContent.js';
+import footerLogo from '../assets/logo-footer.png';
 
 const LINKS = [
   { to: '/admin', label: 'Dashboard', end: true },
@@ -8,10 +9,12 @@ const LINKS = [
   { to: '/admin/clients', label: 'Clients' },
   { to: '/admin/site-content', label: 'Website Content' },
   { to: '/admin/enquiries', label: 'Enquiries' },
+  { to: '/admin/account', label: 'Account' },
 ];
 
 export default function AdminLayout() {
   const navigate = useNavigate();
+  const content = useSiteContent();
   const logout = () => {
     tokenStore.clear();
     navigate('/admin/login', { replace: true });
@@ -22,8 +25,8 @@ export default function AdminLayout() {
       <div className="admin-shell">
         <aside className="admin-sidebar">
           <div className="brand">
-            <LeafMark size={30} color="#fff" />
-            <span>The Welcome Co.<br /><small style={{ fontWeight: 400, color: '#aaa' }}>Admin Panel</small></span>
+            <img src={content.footer.logoUrl || footerLogo} alt="The Welcome Co." />
+            <small>Admin Panel</small>
           </div>
           {LINKS.map((l) => (
             <NavLink key={l.to} to={l.to} end={l.end} className={({ isActive }) => (isActive ? 'active' : '')}>

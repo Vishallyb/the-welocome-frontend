@@ -62,9 +62,9 @@ export default function Footer({ products = [], content = {} }) {
       <div className="footer-bottom">
         <div className="container footer-bottom-inner">
           <span className="footer-credit">
-            Developed by <a href="https://lybtechnology.com" target="_blank" rel="noreferrer">LYB Technology</a>
+            &copy; {year} {footer.copyright ?? 'The Welcome Co. All Rights Reserved.'} | Developed by{' '}
+            <a href="https://lybtechnology.com" target="_blank" rel="noreferrer">LYB Technology</a>
           </span>
-          <span>&copy; {year} {footer.copyright ?? 'The Welcome Co. All Rights Reserved.'}</span>
         </div>
       </div>
     </footer>

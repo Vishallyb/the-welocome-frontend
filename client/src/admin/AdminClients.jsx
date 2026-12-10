@@ -47,7 +47,7 @@ function ClientModal({ initial, onClose, onSaved }) {
                 <input placeholder="https://..." value={form.logoUrl} onChange={(e) => set('logoUrl', e.target.value)} />
                 <span className="note">Transparent PNG/SVG works best. Leave empty to show the name instead.</span>
               </label>
-              <ImageUpload label="Or upload a logo image" value={form.logoUrl} onChange={(url) => set('logoUrl', url)} />
+              <ImageUpload label="Or upload a logo image" size="300 × 150 px (logo on white or transparent background)" value={form.logoUrl} onChange={(url) => set('logoUrl', url)} />
             </div>
             <label>Sort order
               <input type="number" value={form.sortOrder} onChange={(e) => set('sortOrder', e.target.value)} />

@@ -3,7 +3,7 @@ import { tokenStore } from '../api.js';
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 
-export default function ImageUpload({ value, fallback = '', label, onChange }) {
+export default function ImageUpload({ value, fallback = '', label, size, onChange }) {
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState('');
 
@@ -50,10 +50,18 @@ export default function ImageUpload({ value, fallback = '', label, onChange }) {
         <img className="image-upload-preview" src={value || fallback} alt="" />
       )}
       {!value && fallback && <span className="note">Using the included image until a replacement is uploaded.</span>}
-      <label className="image-upload-control">
-        <span className="btn-small">{uploading ? 'Uploading…' : 'Choose image'}</span>
-        <input type="file" accept="image/jpeg,image/png,image/webp" onChange={upload} disabled={uploading} />
-      </label>
+      <div className="image-upload-actions">
+        <label className="image-upload-control">
+          <span className="btn-small">{uploading ? 'Uploading…' : value || fallback ? 'Change image' : 'Choose image'}</span>
+          <input type="file" accept="image/jpeg,image/png,image/webp" onChange={upload} disabled={uploading} />
+        </label>
+        {value && (
+          <button type="button" className="btn-small danger" onClick={() => onChange('')} disabled={uploading}>
+            {fallback ? 'Restore default' : 'Remove'}
+          </button>
+        )}
+      </div>
+      {size && <span className="image-size">Recommended size: {size}</span>}
       <span className="note">JPG, PNG, or WebP; up to 5 MB.</span>
       {error && <span className="form-status error image-upload-error">{error}</span>}
     </div>

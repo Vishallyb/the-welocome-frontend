@@ -246,6 +246,7 @@ export default function HomePage() {
   const serveItems = SERVE.map((item, index) => ({
     ...item,
     label: siteContent.serve[`venue${index + 1}`],
+    image: siteContent.serve[`icon${index + 1}`],
   }));
   const features = FEATURES.map((feature, index) => ({
     ...feature,
@@ -402,7 +403,7 @@ export default function HomePage() {
           <div className="serve-row">
             {serveItems.map((s) => (
               <div key={s.label} className="serve-item">
-                <span className="serve-icon" aria-hidden="true">{s.icon}</span>
+                <span className="serve-icon" aria-hidden="true">{s.image ? <img src={s.image} alt="" /> : s.icon}</span>
                 <span>{s.label}</span>
               </div>
             ))}

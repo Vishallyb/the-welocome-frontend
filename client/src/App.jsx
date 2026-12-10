@@ -7,6 +7,7 @@ import AdminProducts from './admin/AdminProducts.jsx';
 import AdminClients from './admin/AdminClients.jsx';
 import AdminEnquiries from './admin/AdminEnquiries.jsx';
 import AdminSiteContent from './admin/AdminSiteContent.jsx';
+import AdminAccount from './admin/AdminAccount.jsx';
 import RequireAuth from './admin/RequireAuth.jsx';
 
 export default function App() {
@@ -28,6 +29,7 @@ export default function App() {
         <Route path="clients" element={<AdminClients />} />
         <Route path="enquiries" element={<AdminEnquiries />} />
         <Route path="site-content" element={<AdminSiteContent />} />
+        <Route path="account" element={<AdminAccount />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />

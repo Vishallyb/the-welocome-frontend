@@ -51,9 +51,9 @@ function ProductModal({ initial, categories, onClose, onSaved }) {
             <div className="full">
               <label>Image URL
                 <input placeholder="https://..." value={form.imageUrl} onChange={(e) => set('imageUrl', e.target.value)} />
-                <span className="note">Paste a direct link to a product photo (landscape, around 1200×800 works best).</span>
+                <span className="note">Paste a direct link to a product photo.</span>
               </label>
-              <ImageUpload label="Or upload a product photo" value={form.imageUrl} onChange={(url) => set('imageUrl', url)} />
+              <ImageUpload label="Or upload a product photo" size="1728 × 576 px (wide)" value={form.imageUrl} onChange={(url) => set('imageUrl', url)} />
             </div>
             <label className="check">
               <input type="checkbox" checked={form.featured} onChange={(e) => set('featured', e.target.checked)} style={{ marginRight: 8 }} />

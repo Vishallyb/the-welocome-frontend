@@ -103,6 +103,12 @@ export const SITE_CONTENT_SECTIONS = [
       text('venue5', 'Fifth hospitality type', 'Boutique Stays'),
       text('venue6', 'Sixth hospitality type', 'Camps & Glamping'),
       text('button', 'Button label', 'Partner With Us'),
+      image('icon1', 'First hospitality icon'),
+      image('icon2', 'Second hospitality icon'),
+      image('icon3', 'Third hospitality icon'),
+      image('icon4', 'Fourth hospitality icon'),
+      image('icon5', 'Fifth hospitality icon'),
+      image('icon6', 'Sixth hospitality icon'),
     ],
   },
   {
