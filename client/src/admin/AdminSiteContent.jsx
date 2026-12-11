@@ -38,7 +38,7 @@ const IMAGE_FALLBACKS = {
 
 // Sizes match the built-in images, so replacements fit the layout without awkward cropping.
 const IMAGE_SIZES = {
-  'header.logoUrl': '1728 × 576 px (wide logo)',
+  'header.logoUrl': '1378 × 236 px (horizontal logo, transparent background)',
   'hero.imageUrl': '1626 × 640 px (wide banner)',
   'branding.bottlesImage': '1472 × 699 px (landscape)',
   'branding.soapImage': '1472 × 699 px (landscape)',
@@ -58,7 +58,7 @@ const IMAGE_SIZES = {
   'about.pouchImage': '960 × 1042 px (portrait)',
   'contact.bannerImage': '1735 × 906 px (wide banner)',
   'contact.productImage': '1472 × 699 px (landscape)',
-  'footer.logoUrl': '1248 × 832 px (logo, also used on the admin login page)',
+  'footer.logoUrl': '1326 × 780 px (stacked logo, also used on the admin login page)',
 };
 
 // Content that lives on other admin pages.

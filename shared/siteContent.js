@@ -24,7 +24,7 @@ export const SITE_CONTENT_SECTIONS = [
     id: 'hero',
     title: 'Hero banner',
     fields: [
-      text('eyebrow', 'Eyebrow', 'PREMIUM GUEST AMENITIES'),
+      text('eyebrow', 'Eyebrow', 'HOTEL AMENITIES • HOSPITALITY ESSENTIALS'),
       area('title', 'Main heading', 'Premium Guest\nAmenities'),
       text('subtitle', 'Subheading', 'For Hotels, Resorts, Villas & Premium Stays'),
       area('description', 'Description', 'Customized toiletries, guest amenities and hospitality essentials designed for a refined guest experience.'),

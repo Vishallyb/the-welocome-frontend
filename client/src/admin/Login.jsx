@@ -35,7 +35,7 @@ export default function Login() {
         <aside className="login-visual" style={{ backgroundImage: `url("${content.hero.imageUrl || heroImage}")` }}>
           <div className="login-visual-text">
             <p>ADMIN PANEL</p>
-            <h2>Manage your website with ease</h2>
+            <h2>Comfort. Care. Welcome.</h2>
             <span>Update text, banners, products, client logos and enquiries from one place.</span>
           </div>
         </aside>
