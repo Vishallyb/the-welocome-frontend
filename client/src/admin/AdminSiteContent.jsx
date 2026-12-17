@@ -6,6 +6,7 @@ import { SITE_CONTENT_DEFAULTS, SITE_CONTENT_SECTIONS } from '../../../shared/si
 import headerLogo from '../assets/logo-hd.png';
 import footerLogo from '../assets/logo-footer.png';
 import heroImage from '../assets/hero.png';
+import founderPhoto from '../assets/founder.jpg';
 import coreImage from '../assets/p4.png';
 import soapImage from '../assets/p3.png';
 import dentalImage from '../assets/p2.png';
@@ -13,9 +14,6 @@ import pouchImage from '../assets/p1.png';
 import pouchBannerImage from '../assets/banner.png';
 import classicPouchImage from '../assets/p6.png';
 import transparentPouchImage from '../assets/p7.png';
-import amenitiesImage from '../assets/p10.png';
-import towelImage from '../assets/p9.png';
-import aboutPouchImage from '../assets/p11.png';
 import contactBannerImage from '../assets/contact-bnr.png';
 
 const IMAGE_FALLBACKS = {
@@ -28,9 +26,7 @@ const IMAGE_FALLBACKS = {
   'pouch.bannerImage': pouchBannerImage,
   'pouch.classicImage': classicPouchImage,
   'pouch.transparentImage': transparentPouchImage,
-  'about.amenitiesImage': amenitiesImage,
-  'about.towelImage': towelImage,
-  'about.pouchImage': aboutPouchImage,
+  'about.founderImage': founderPhoto,
   'contact.bannerImage': contactBannerImage,
   'contact.productImage': coreImage,
   'footer.logoUrl': footerLogo,
@@ -53,9 +49,7 @@ const IMAGE_SIZES = {
   'serve.icon4': '128 × 128 px (square, transparent background)',
   'serve.icon5': '128 × 128 px (square, transparent background)',
   'serve.icon6': '128 × 128 px (square, transparent background)',
-  'about.amenitiesImage': '864 × 1177 px (portrait)',
-  'about.towelImage': '960 × 1086 px (portrait)',
-  'about.pouchImage': '960 × 1042 px (portrait)',
+  'about.founderImage': '990 × 900 px (founder photo, almost square)',
   'contact.bannerImage': '1735 × 906 px (wide banner)',
   'contact.productImage': '1472 × 699 px (landscape)',
   'footer.logoUrl': '1326 × 780 px (stacked logo, also used on the admin login page)',

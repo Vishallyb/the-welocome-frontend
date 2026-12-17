@@ -3,8 +3,11 @@ import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
 import { api } from '../api.js';
 import { whatsappProps } from '../whatsapp.js';
+import useScrollAnimations from '../useScrollAnimations.js';
 import { SITE_CONTENT_DEFAULTS } from '../../../shared/siteContent.js';
 import heroImage from '../assets/hero.png';
+import founderPhoto from '../assets/founder.jpg';
+import brandLogo from '../assets/logo-footer.png';
 import contactBannerImage from '../assets/contact-bnr.png';
 import amenityKitImage from '../assets/1.png';
 import refillImage from '../assets/2.png';
@@ -17,9 +20,6 @@ import brandedBottlesImage from '../assets/p4.png';
 import classicPouchImage from '../assets/p6.png';
 import transparentPouchImage from '../assets/p7.png';
 import pouchBannerImage from '../assets/banner.png';
-import aboutAmenitiesImage from '../assets/p10.png';
-import aboutTowelImage from '../assets/p9.png';
-import aboutPouchImage from '../assets/p11.png';
 
 const POUCH_CATEGORY = 'Amenity Pouch';
 
@@ -50,23 +50,12 @@ const SERVE = [
   },
 ];
 
-const FEATURES = [
-  {
-    label: 'Quality Assured',
-    icon: <svg viewBox="0 0 40 40"><path d="M20 5a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm-4 21-3 10 7-4 7 4-3-10M20 11l2 5 5 .4-4 3.2 1.3 5-4.3-2.8-4.3 2.8 1.3-5-4-3.2 5-.4 2-5Z" /></svg>,
-  },
-  {
-    label: 'Custom Branding',
-    icon: <svg viewBox="0 0 40 40"><path d="m20 5 16 9-16 9-16-9 16-9ZM4 20l16 9 16-9M4 26l16 9 16-9" /></svg>,
-  },
-  {
-    label: 'Thoughtful Essentials',
-    icon: <svg viewBox="0 0 40 40"><path d="M34 7C18 7 8 12 8 25c0 6 5 10 10 10 11 0 16-12 16-28ZM7 11c0 12 5 18 15 21m-5 3 9-13" /></svg>,
-  },
-  {
-    label: 'Reliable Partner',
-    icon: <svg viewBox="0 0 40 40"><path d="m4 17 7-7 7 3 4-2 14 7-5 6-7-3-5 5-4-2-4 2-7-9Zm7-7 7 7 5-4m-13 9 5 4m3-6 5 4m2-7 5 4" /></svg>,
-  },
+// Icons for the four highlights in the About section.
+const HIGHLIGHT_ICONS = [
+  'M5 12l15-7 15 7v17l-15 7-15-7zM5 12l15 7 15-7M20 19v17M12 8.5l15 7v6',
+  'M20 17a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM11 36c1-6 5-8 9-8s8 2 9 8M8 22a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7ZM32 22a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7ZM3 36c0-4 2-6 6-6M37 36c0-4-2-6-6-6M20 4l1.5 3.2 3.5.4-2.6 2.4.7 3.5-3.1-1.8-3.1 1.8.7-3.5L15 7.6l3.5-.4zM9 9v5M6.5 11.5h5M31 9v5M28.5 11.5h5',
+  'M18 8a14 14 0 1 0 14 14M18 15a7 7 0 1 0 7 7M18 22 31 9M28 6v6h6l4-5h-5V2z',
+  'M6 17v8h6l16 8V9l-16 8zM12 25l3 11h5l-2-9M28 16c4 0 4 10 0 10M33 10l4-3M35 21h4M33 31l4 3',
 ];
 
 const CLIENT_WORDMARKS = {
@@ -102,9 +91,6 @@ const IMAGES = {
   'Custom soap with property branding': brandedSoapImage,
   'Custom dental kit box': dentalKitImage,
   'Custom pouch': brandedPouchImage,
-  'Branded amenity pouch': 'https://images.unsplash.com/photo-1583845112203-454c2254d6a8?auto=format&fit=crop&w=900&q=85',
-  'Guest room amenities': 'https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=900&q=85',
-  'Embroidered towel': 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=700&q=85',
 };
 
 // Placeholder panel used when a product/client has no image yet.
@@ -131,6 +117,23 @@ function SectionTitle({ eyebrow, title, subtitle, center = true }) {
       <h2>{title}</h2>
       {subtitle && <p className="section-sub">{subtitle}</p>}
     </div>
+  );
+}
+
+// One line-icon style for every enquiry field, so they line up the same way.
+const FIELD_ICONS = {
+  name: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21c1-5 4-6 8-6s7 1 8 6',
+  email: 'M3 6h18v12H3zM3 7l9 7 9-7',
+  phone: 'M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 3 6c0-1 1-2 2-2Z',
+  business: 'M5 21V4h10v17M15 9h4v12M3 21h18M8 8h1M11 8h1M8 12h1M11 12h1M8 16h1M11 16h1',
+  message: 'M4 5h16v11H10l-5 4v-4H4zM8 10.5h.01M12 10.5h.01M16 10.5h.01',
+};
+
+function FieldIcon({ name }) {
+  return (
+    <svg className="field-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d={FIELD_ICONS[name]} />
+    </svg>
   );
 }
 
@@ -161,19 +164,19 @@ function ContactForm({ content }) {
     <form className="enquiry-form" onSubmit={onSubmit}>
       <h3>{content.formTitle}</h3>
       <div className="form-grid">
-        <label className="field"><span aria-hidden="true">👤</span>
+        <label className="field"><FieldIcon name="name" />
           <input name="name" placeholder={content.namePlaceholder} value={form.name} onChange={onChange} required />
         </label>
-        <label className="field"><span aria-hidden="true">✉</span>
+        <label className="field"><FieldIcon name="email" />
           <input name="email" type="email" placeholder={content.emailPlaceholder} value={form.email} onChange={onChange} required />
         </label>
-        <label className="field"><span aria-hidden="true">☎</span>
+        <label className="field"><FieldIcon name="phone" />
           <input name="phone" placeholder={content.phonePlaceholder} value={form.phone} onChange={onChange} required />
         </label>
-        <label className="field"><span aria-hidden="true">🏢</span>
+        <label className="field"><FieldIcon name="business" />
           <input name="business" placeholder={content.businessPlaceholder} value={form.business} onChange={onChange} />
         </label>
-        <label className="field full"><span aria-hidden="true">💬</span>
+        <label className="field full"><FieldIcon name="message" />
           <textarea name="message" placeholder={content.messagePlaceholder} rows={4} value={form.message} onChange={onChange} required />
         </label>
       </div>
@@ -227,6 +230,8 @@ export default function HomePage() {
     return () => observer.disconnect();
   }, []);
 
+  useScrollAnimations([products, clients, siteContent]);
+
   const whatsapp = whatsappProps(siteContent);
   // Every card comes from a product in Admin > Products, in its sort order.
   const productCards = products.filter((p) => p.category !== POUCH_CATEGORY);
@@ -242,10 +247,7 @@ export default function HomePage() {
     label: siteContent.serve[`venue${index + 1}`],
     image: siteContent.serve[`icon${index + 1}`],
   }));
-  const features = FEATURES.map((feature, index) => ({
-    ...feature,
-    label: siteContent.about[`feature${index + 1}`],
-  }));
+  const about = { ...SITE_CONTENT_DEFAULTS.about, ...siteContent.about };
 
   return (
     <div id="top" className="page">
@@ -395,25 +397,35 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ABOUT */}
-      <section id="about" className="section about-section">
-        <div className="container split about">
-          <div className="about-visuals">
-            <Visual src={siteContent.about.amenitiesImage || aboutAmenitiesImage} alt="Welcome Co. hotel amenities displayed beside a guest bed" label="Guest room amenities" />
-            <Visual src={siteContent.about.towelImage || aboutTowelImage} alt="Welcome Co. logo embroidered on a white towel" label="Embroidered towel" />
-            <Visual src={siteContent.about.pouchImage || aboutPouchImage} alt="Welcome Co. branded amenity pouch" label="Branded amenity pouch" />
-          </div>
-          <div className="about-copy">
-            <p className="eyebrow left"><span>{siteContent.about.eyebrow}</span><span className="rule dark" /></p>
-            <h2 className="big">{siteContent.about.title}</h2>
-            <h3 className="gold-sub">{siteContent.about.subtitle}</h3>
-            <p className="lead">{siteContent.about.description}</p>
-            <div className="features">
-              {features.map((f) => (
-                <div key={f.label}><span className="ficon round">{f.icon}</span>{f.label}</div>
+      {/* ABOUT: full-width founder banner; each .reveal animates in, in order of --d */}
+      <section id="about" className="about-section">
+        <div className="founder-photo">
+          <img src={about.founderImage || founderPhoto} alt={`${about.founderName}, ${about.founderRole}`} loading="lazy" />
+        </div>
+        <div className="container founder-inner">
+          <div className="founder-copy">
+            <img className="founder-logo reveal" style={{ '--d': '.1s' }} src={siteContent.footer.logoUrl || brandLogo} alt="The Welcome Co." />
+            <span className="founder-rule" />
+            <h2>
+              <span className="reveal" style={{ '--d': '.35s' }}>{about.heading}</span>
+              <em className="reveal" style={{ '--d': '.55s' }}>{about.headingAccent}</em>
+            </h2>
+            <p className="founder-intro reveal" style={{ '--d': '.75s' }}>{about.intro}</p>
+            <ul className="founder-points">
+              {HIGHLIGHT_ICONS.map((path, index) => (
+                <li key={path} className="reveal" style={{ '--d': `${0.95 + index * 0.15}s` }}>
+                  <svg viewBox="0 0 40 40" aria-hidden="true"><path d={path} pathLength="1" /></svg>
+                  <span>{about[`highlight${index + 1}`]}</span>
+                </li>
               ))}
+            </ul>
+            <div className="founder-sign reveal" style={{ '--d': '1.6s' }}>
+              <strong>{about.founderName}</strong>
+              <span>{about.founderRole}</span>
             </div>
-            <a {...whatsapp} className="btn btn-dark">{siteContent.about.button} <span aria-hidden="true">&rarr;</span></a>
+            <div className="reveal" style={{ '--d': '1.9s' }}>
+              <a {...whatsapp} className="btn btn-dark">{about.button} <span aria-hidden="true">&rarr;</span></a>
+            </div>
           </div>
         </div>
       </section>
