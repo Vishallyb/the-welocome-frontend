@@ -1,10 +1,20 @@
 import { SITE_CONTENT_DEFAULTS } from '../../shared/siteContent.js';
 
-// Link props for every call-to-action button. The number is set in Admin > Website Content > Contact.
-export const whatsappProps = (content) => ({
-  href: content?.contact?.whatsappUrl?.startsWith('http')
-    ? content.contact.whatsappUrl
-    : SITE_CONTENT_DEFAULTS.contact.whatsappUrl,
-  target: '_blank',
-  rel: 'noreferrer',
-});
+// Buttons use Contact > WhatsApp number; if that is empty, the footer mobile number.
+export function phoneDigits(phone) {
+  const digits = String(phone || '').replace(/\D/g, '').replace(/^0+/, '');
+  // a bare 10-digit number is an Indian mobile
+  return digits.length === 10 ? `91${digits}` : digits;
+}
+
+export function whatsappProps(content) {
+  const number = phoneDigits(content?.contact?.whatsappNumber)
+    || phoneDigits(content?.footer?.phone)
+    || phoneDigits(SITE_CONTENT_DEFAULTS.footer.phone);
+  const message = content?.contact?.whatsappMessage ?? SITE_CONTENT_DEFAULTS.contact.whatsappMessage;
+  return {
+    href: `https://wa.me/${number}${message ? `?text=${encodeURIComponent(message)}` : ''}`,
+    target: '_blank',
+    rel: 'noreferrer',
+  };
+}

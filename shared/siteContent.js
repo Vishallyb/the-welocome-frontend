@@ -128,6 +128,7 @@ export const SITE_CONTENT_SECTIONS = [
     id: 'contact',
     title: 'Contact section',
     fields: [
+      text('whatsappNumber', 'WhatsApp number for all buttons (leave empty to use the footer mobile number)'),
       text('eyebrow', 'Eyebrow', 'CONTACT US'),
       text('title', 'Section heading', "Let's Connect"),
       area('subtitle', 'Subheading', 'For Queries, Collaboration\nor Bulk Enquiries'),
@@ -145,13 +146,19 @@ export const SITE_CONTENT_SECTIONS = [
       text('messagePlaceholder', 'Message field placeholder', 'Your Message / Requirement *'),
       text('submitButton', 'Submit button label', 'Send Enquiry'),
       text('whatsappButton', 'WhatsApp button label', 'Chat on WhatsApp'),
-      link('whatsappUrl', 'WhatsApp link', 'https://wa.me/919643300034?text=Hello%20The%20Welcome%20Co.%2C%20I%20would%20like%20to%20know%20more.'),
+      text('whatsappMessage', 'Message pre-filled in WhatsApp', 'Hello The Welcome Co., I would like to know more.'),
     ],
   },
   {
     id: 'footer',
-    title: 'Footer',
+    title: 'Footer, Phone & Social',
     fields: [
+      text('phone', 'Mobile number (used by the call link and all WhatsApp buttons)', '+91 96433 00034'),
+      text('email', 'Email address', 'info@thewelcomeco.com'),
+      link('linkedinUrl', 'LinkedIn link', ''),
+      link('instagramUrl', 'Instagram link', ''),
+      link('facebookUrl', 'Facebook link', ''),
+      link('youtubeUrl', 'YouTube link', ''),
       image('logoUrl', 'Footer logo'),
       area('description', 'Brand description', 'Premium guest amenities and hospitality essentials for hotels, resorts, villas and premium stays.'),
       text('quickLinksTitle', 'Quick links heading', 'Quick Links'),
@@ -164,13 +171,7 @@ export const SITE_CONTENT_SECTIONS = [
       text('linkServe', 'Who we serve link label', 'Who We Serve'),
       text('linkClients', 'Clients link label', 'Our Clients'),
       text('linkContact', 'Contact link label', 'Contact Us'),
-      text('phone', 'Phone number', '+91 96433 00034'),
-      text('email', 'Email address', 'info@thewelcomeco.com'),
       text('address', 'Address', 'Noida, Uttar Pradesh, India'),
-      link('linkedinUrl', 'LinkedIn profile'),
-      link('instagramUrl', 'Instagram profile'),
-      link('facebookUrl', 'Facebook profile'),
-      link('youtubeUrl', 'YouTube channel'),
       text('copyright', 'Copyright text', 'The Welcome Co. All Rights Reserved.'),
     ],
   },
@@ -185,6 +186,7 @@ export const SITE_CONTENT_DEFAULTS = Object.fromEntries(
 
 // Removed fields that may still exist in saved content; they are dropped instead of rejected.
 const RETIRED_FIELDS = new Set(['footer.privacyLabel', 'footer.termsLabel', 'footer.sitemapLabel',
+  'contact.whatsappUrl',
   'about.title',
   'about.eyebrow',
   'about.subtitle',
@@ -220,6 +222,11 @@ function isAllowedUrl(value, type) {
   return type === 'image' && /^\/api\/uploads\/[a-z0-9-]+\.(?:png|jpe?g|webp)$/i.test(value);
 }
 
+// "instagram.com/name" becomes "https://instagram.com/name"
+function withProtocol(value) {
+  return /^[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i.test(value) ? `https://${value}` : value;
+}
+
 export function sanitizeSiteContent(input) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) {
     throw new Error('Site content must be an object');
@@ -244,7 +251,8 @@ export function sanitizeSiteContent(input) {
 
     result[id] = {};
     for (const { name, value: fallback, type } of fields) {
-      const fieldValue = section[name] ?? fallback;
+      let fieldValue = section[name] ?? fallback;
+      if (type === 'url' && typeof fieldValue === 'string') fieldValue = withProtocol(fieldValue.trim());
       if (typeof fieldValue !== 'string' || fieldValue.length > 2000) {
         throw new Error(`Invalid value for ${id}.${name}`);
       }

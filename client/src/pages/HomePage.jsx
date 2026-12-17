@@ -137,7 +137,7 @@ function FieldIcon({ name }) {
   );
 }
 
-function ContactForm({ content }) {
+function ContactForm({ content, whatsapp }) {
   const empty = { name: '', email: '', phone: '', business: '', message: '' };
   const [form, setForm] = useState(empty);
   const [status, setStatus] = useState({ type: '', text: '' });
@@ -185,7 +185,7 @@ function ContactForm({ content }) {
         <button type="submit" className="btn btn-dark" disabled={sending}>
           {sending ? 'Sending…' : content.submitButton} <span aria-hidden="true">&rarr;</span>
         </button>
-        <a className="btn btn-whatsapp" {...whatsappProps({ contact: content })}>
+        <a className="btn btn-whatsapp" {...whatsapp}>
           {content.whatsappButton}
         </a>
       </div>
@@ -476,7 +476,7 @@ export default function HomePage() {
             </div>
             <img className="contact-product-art" src={siteContent.contact.productImage || brandedBottlesImage} alt="The Welcome Co. guest amenity products" />
           </div>
-          <ContactForm content={siteContent.contact} />
+          <ContactForm content={siteContent.contact} whatsapp={whatsapp} />
         </div>
       </section>
 

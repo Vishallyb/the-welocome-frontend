@@ -59,6 +59,8 @@ const IMAGE_SIZES = {
 const SECTION_NOTES = {
   products: { text: 'Product cards (name, description, photo and order) are changed on the', to: '/admin/products', label: 'Products page' },
   pouch: { text: 'Pouch card names and descriptions are changed on the', to: '/admin/products', label: 'Products page' },
+  contact: { text: 'The first field sets the number every WhatsApp button on the website opens.' },
+  footer: { text: 'The mobile number here is used by every WhatsApp button. Social icons open a page once you add their link.' },
   clients: { text: 'Client logos are changed on the', to: '/admin/clients', label: 'Clients page' },
   serve: { text: 'Icons are optional. Leave them empty to keep the built-in line icons.' },
 };

@@ -905,3 +905,5 @@ ul { list-style: none; margin: 0; padding: 0; }
 .page .field.full { padding-top: 0; }
 .page .field.full .field-icon { margin-top: 15px; }
 .page .field.full textarea { padding: 14px 0; }
+
+.page .contact-list a:hover { text-decoration: underline; text-underline-offset: 3px; }
